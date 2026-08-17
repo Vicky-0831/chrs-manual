@@ -201,14 +201,15 @@
             border-radius: 6px;
             margin-right: 12px;
             letter-spacing: 0.5px;
-            white-space: nowrap; /* 强制内部文字不换行 */
-            flex-shrink: 0;
+            white-space: nowrap; /* 强制标签文字不换行 */
+            flex-shrink: 0;      /* 防止标签被右侧标题挤压变形 */
         }
 
         .module-title {
             font-size: 17px;
             font-weight: bold;
             color: var(--primary-blue);
+            white-space: nowrap; /* 强制标题文字不换行 */
         }
 
         .feature-list {
