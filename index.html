@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CHRS 头痛眩晕数智管理系统 - 操作手册</title>
+    <style>
+        :root {
+            --primary-blue: #0020C2;
+            --bg-color: #F4F7FB;
+            --text-main: #333333;
+            --text-sub: #666666;
+            --card-bg: #FFFFFF;
+            --tag-bg: #E8EEFA;
+            --border-color: #E2E8F0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #E5E7EB; 
+            font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+            line-height: 1.6;
+            color: var(--text-main);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: var(--bg-color);
+            min-height: 100vh;
+            padding-bottom: 60px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.05);
+        }
+
+        /* 统一的系统顶部标识 */
+        .page-header {
+            background: linear-gradient(135deg, #00158A 0%, var(--primary-blue) 100%);
+            color: #FFFFFF;
+            padding: 30px 30px;
+            text-align: center;
+            font-size: 26px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            border-bottom-left-radius: 24px;
+            border-bottom-right-radius: 24px;
+            box-shadow: 0 4px 15px rgba(0, 32, 194, 0.15);
+            margin-bottom: 20px;
+        }
+
+        /* Card Layout */
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            padding: 36px 30px;
+            margin: 24px 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+        }
+
+        /* 统一的大模块标题风格 */
+        .card-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary-blue);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+        }
+
+        .card-title::before {
+            content: '';
+            display: inline-block;
+            width: 5px;
+            height: 24px;
+            background-color: var(--primary-blue);
+            margin-right: 12px;
+            border-radius: 4px;
+        }
+
+        /* Typography */
+        p {
+            margin-bottom: 12px;
+            font-size: 15px;
+            color: var(--text-main);
+            text-align: justify;
+        }
+
+        /* 统一的大模块介绍语风格 */
+        .intro-text {
+            color: var(--text-sub);
+            margin-bottom: 28px;
+            font-size: 15px;
+            background: rgba(0, 32, 194, 0.03);
+            padding: 12px 16px;
+            border-radius: 8px;
+            border-left: 3px solid #CBD5E1;
+        }
+
+        strong {
+            color: #111827;
+            font-weight: 600;
+        }
+
+        /* Step Timeline Design for Step 01 & 02 */
+        .step-container {
+            position: relative;
+            padding-left: 40px;
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+
+        .step-connector {
+            position: absolute;
+            left: 15px;
+            top: 28px;
+            bottom: 28px;
+            width: 2px;
+            background-image: linear-gradient(to bottom, var(--primary-blue) 40%, rgba(255, 255, 255, 0) 0%);
+            background-position: left;
+            background-size: 2px 10px;
+            background-repeat: repeat-y;
+            opacity: 0.4;
+        }
+
+        .step-item {
+            position: relative;
+            margin-bottom: 40px;
+        }
+
+        .step-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .step-icon {
+            position: absolute;
+            left: -40px;
+            top: 0;
+            width: 32px;
+            height: 32px;
+            background: #FFFFFF;
+            border: 2px solid var(--primary-blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2;
+        }
+
+        .step-icon svg {
+            width: 16px;
+            height: 16px;
+            fill: var(--primary-blue);
+        }
+
+        .step-title {
+            display: inline-block;
+            background-color: var(--tag-bg);
+            color: var(--primary-blue);
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 12px;
+            line-height: 1.5;
+        }
+
+        /* Module Structure Design */
+        .module-wrapper {
+            background-color: #F8FAFC;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .module-wrapper:hover {
+            box-shadow: 0 8px 24px rgba(0, 32, 194, 0.06);
+            border-color: rgba(0, 32, 194, 0.15);
+        }
+
+        .module-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 1px dashed #CBD5E1;
+        }
+
+        .module-number {
+            background: var(--primary-blue);
+            color: #FFFFFF;
+            font-size: 13px;
+            font-weight: bold;
+            padding: 4px 10px;
+            border-radius: 6px;
+            margin-right: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        .module-title {
+            font-size: 17px;
+            font-weight: bold;
+            color: var(--primary-blue);
+        }
+
+        .feature-list {
+            list-style: none;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: baseline;
+            margin-bottom: 12px;
+            font-size: 15px;
+        }
+
+        .feature-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .feature-bullet {
+            display: inline-block;
+            flex-shrink: 0;
+            width: 6px;
+            height: 6px;
+            background-color: var(--primary-blue);
+            border-radius: 50%;
+            margin-right: 12px;
+            position: relative;
+            top: -2px;
+            box-shadow: 0 0 0 3px rgba(0, 32, 194, 0.1);
+        }
+
+        .feature-content {
+            flex: 1;
+        }
+
+        /* Specific Lists */
+        .grade-list {
+            list-style: none;
+            padding: 0;
+            margin: 12px 0 0 0;
+            background: #FFFFFF;
+            border-radius: 8px;
+            padding: 12px 16px;
+            border: 1px solid #E2E8F0;
+        }
+
+        .grade-list li {
+            position: relative;
+            padding-left: 16px;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        
+        .grade-list li:last-child {
+            margin-bottom: 0;
+        }
+
+        .grade-list li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 7px;
+            width: 4px;
+            height: 4px;
+            background-color: var(--text-sub);
+            border-radius: 50%;
+        }
+
+        .sub-text {
+            color: var(--text-sub);
+            font-size: 14px;
+            background: #F9FAFB;
+            padding: 16px;
+            border-radius: 8px;
+            margin-top: 20px;
+            border-left: 4px solid #D1D5DB;
+        }
+
+        /* --- 真实图片统一样式 --- */
+        .content-img {
+            display: block;
+            height: auto;
+            border-radius: 12px;
+            margin: 20px auto;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .content-img:hover {
+            box-shadow: 0 6px 20px rgba(0, 32, 194, 0.1);
+        }
+
+        /* 横屏、大图统统自适应撑满 */
+        .content-img.desktop, 
+        .content-img.multi-mobile, 
+        .content-img.desktop-small {
+            width: 100%;
+        }
+
+        /* 手机竖版截图特殊处理：限制宽度并居中，防止在电脑上看太大 */
+        .content-img.mobile {
+            width: 100%;
+            max-width: 280px; 
+            border-radius: 16px;
+        }
+
+        /* --- 移动端专属适配 --- */
+        @media (max-width: 768px) {
+            .page-header { 
+                font-size: 20px; 
+                padding: 20px 15px; 
+            }
+            .card { 
+                padding: 24px 20px; 
+                margin: 16px 12px; 
+            }
+            .card-title { 
+                font-size: 20px; 
+            }
+            .step-container { 
+                padding-left: 32px; 
+            }
+            .step-icon { 
+                left: -32px; 
+                width: 26px; 
+                height: 26px; 
+            }
+            .step-icon svg { 
+                width: 14px; 
+                height: 14px; 
+            }
+            .step-connector { 
+                left: 11px; 
+            }
+            .module-wrapper {
+                padding: 16px;
+            }
+            .content-img.mobile {
+                max-width: 240px; /* 手机上看竖版图再稍微收缩一点 */
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- 统一的页面顶部标题 -->
+    <header class="page-header">
+        CHVR 头痛眩晕数智管理系统
+    </header>
+
+    <!-- Section 1: 专属名片 -->
+    <div class="card">
+        <div class="card-title">专属名片，一键建档</div>
+        <p class="intro-text">欢迎加入CHVR 头痛眩晕数智管理系统！您的专属账号已为您开通。</p>
+        
+        <div class="step-container">
+            <div class="step-connector"></div>
+            
+            <!-- STEP 01 -->
+            <div class="step-item">
+                <div class="step-icon">
+                    <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                </div>
+                <div class="step-title">STEP 01 | 首次登录与安全激活</div>
+                <p>访问系统登录页 ➔ 输入为您分配的【账号】与【初始密码】</p>
+                <p>为确保您的医疗数据与患者隐私绝对安全，首次登录系统将强制触发密码修改流程。请根据提示设置您的个人专属密码，完成账号激活。</p>
+            </div>
+
+            <!-- STEP 02 -->
+            <div class="step-item">
+                <div class="step-icon">
+                    <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                </div>
+                <div class="step-title">STEP 02 | 定制专属名片</div>
+                <p>成功登录后，进入 [我的二维码] 模块。</p>
+                <p>移动端：点击右下角 [我的二维码] 获取专属二维码。</p>
+                
+                <!-- 图1：移动端竖屏 -->
+                <img src="1.jpg" alt="移动端获取二维码" class="content-img mobile">
+                
+                <p>电脑端：点击右上角的二维码图标获取专属二维码。</p>
+                
+                <!-- 图2：电脑端横屏 -->
+                <img src="2.jpg" alt="电脑端获取二维码" class="content-img desktop">
+
+                <p>点击 [上传头像] ，上传并更换为您的职业头像。</p>
+                <p>点击 [保存到本地] ，保存您的专属二维码。强烈建议您将二维码打印并张贴在诊室桌面或门诊候诊区。患者扫码后将自动与您建立绑定关系，其填写的诊前问卷与进阶评估量表会自动同步至您的工作台。</p>
+            </div>
+        </div>
+
+        <div class="sub-text">
+            <strong>温馨提示：</strong><br>
+            日常使用中如需再次更改密码，可通过点击 [右上角头像-修改密码] 进行操作。当您忘记密码时，可以在登录页面点击“忘记密码”，在通过手机号校验后，更改密码重新登录。
+        </div>
+    </div>
+
+    <!-- Section 2: 化繁为简，掌控全局 -->
+    <div class="card">
+        <div class="card-title">化繁为简，掌控全局</div>
+        <p class="intro-text">您的专属工作台为您提供多维度的数据概览与智能待办提醒，让每一位患者的随访进度都尽在掌握。</p>
+
+        <!-- 模块 01 -->
+        <div class="module-wrapper">
+            <div class="module-header">
+                <span class="module-number">模块 01</span>
+                <span class="module-title">核心指标，一目了然</span>
+            </div>
+            
+            <ul class="feature-list">
+                <li class="feature-item">
+                    <span class="feature-bullet"></span>
+                    <div class="feature-content"><strong>专属数据统计：</strong> 登录首屏直观展示“今日新增”、“7日新增”、“病例总数”及您的“全国排名”。支持按日/月/年随时切换查看。</div>
+                </li>
+                <li class="feature-item">
+                    <span class="feature-bullet"></span>
+                    <div class="feature-content"><strong>解锁共享数据池：</strong> 系统特设“平台共享病例”模块，展示平台总共享数及您“有权查看”的数量。您贡献的高质量病例越多（或升级为区域PI），能查阅的全国脱敏共享病例就越多，用数据反哺临床工作。</div>
+                </li>
+            </ul>
+
+            <!-- 图3：核心数据横屏 -->
+            <img src="3.jpg" alt="核心指标展示" class="content-img desktop">
+
+            <ul class="feature-list">
+                <li class="feature-item">
+                    <span class="feature-bullet"></span>
+                    <div class="feature-content"><strong>多维图表分析：</strong> 切换至“统计分析”页面，系统自动生成结构化图表，包含：疾病诊断、性别、年龄分布、民族、文化程度、婚姻状况及地区分布。支持自定义时间周期，并提供数据“导出”功能，高效赋能临床数据分析。</div>
+                </li>
+            </ul>
+            
+            <!-- 图4：统计分析多维图表 -->
+            <img src="4.jpg" alt="多维图表分析" class="content-img desktop">
+
+            <ul class="feature-list">
+                <li class="feature-item">
+                    <span class="feature-bullet"></span>
+                    <div class="feature-content">
+                        <strong>病例质量动态监控：</strong> 系统每半小时更新病例等级：
+                        <ul class="grade-list">
+                            <li><strong>A级（高质量）：</strong> 患者已完成所有“诊前问卷”与“进阶量表”。</li>
+                            <li><strong>B级（待完善）：</strong> 患者已完成所有“诊前问卷”，但未完成“进阶量表”。</li>
+                            <li><strong>C级（需跟进）：</strong> 患者未完成所有“诊前问卷”。</li>
+                        </ul>
+                    </div>
+                </li>
+            </ul>
+        </div>
+
+        <!-- 模块 02 -->
+        <div class="module-wrapper">
+            <div class="module-header">
+                <span class="module-number">模块 02</span>
+                <span class="module-title">智能随访，告别遗漏</span>
+            </div>
+            <ul class="feature-list">
+                <li class="feature-item">
+                    <span class="feature-bullet"></span>
+                    <div class="feature-content"><strong>待办任务追踪：</strong>工作台直观展示“当日随访任务”。</div>
+                </li>
+                <li class="feature-item">
+                    <span class="feature-bullet"></span>
+                    <div class="feature-content"><strong>精准干预：</strong> 系统自动筛查并高亮“逾期量表”患者。医生/医助可快速定位，并通过服务号通知等方式高效引导患者完成填写，确保全病程数据的连续性。</div>
+                </li>
+            </ul>
+        </div>
+
+        <!-- 模块 03 -->
+        <div class="module-wrapper">
+            <div class="module-header">
+                <span class="module-number">模块 03</span>
+                <span class="module-title">患者列表，极速定位与导出</span>
+            </div>
+            <ul class="feature-list">
+                <li class="feature-item">
+                    <span class="feature-bullet"></span>
+                    <div class="feature-content"><strong>多维精准筛选：</strong> 支持通过患者姓名、病案号、诊断、病例等级及创建时间等维度，极速精准查找特定患者。</div>
+                </li>
+                <li class="feature-item">
+                    <span class="feature-bullet"></span>
+                    <div class="feature-content"><strong>临床数据下载：</strong> 电脑端患者列表页支持“一键下载”详细的患者病例数据，为您后续的深度统计与临床总结提供数据底层支持。</div>
+                </li>
+                <li class="feature-item">
+                    <span class="feature-bullet"></span>
+                    <div class="feature-content"><strong>实时同步技巧：</strong> 患者填报信息每半小时自动更新，如需立即刷新，只需下拉页面或退出重进即可。</div>
+                </li>
+            </ul>
+            
+            <!-- 图5：患者列表 -->
+            <img src="5.jpg" alt="患者列表界面" class="content-img desktop">
+        </div>
+    </div>
+
+    <!-- Section 3: 深度洞察，科学干预 -->
+    <div class="card">
+        <div class="card-title">深度洞察，科学干预</div>
+        <p class="intro-text">告别信息碎片化。系统不仅支持一键接入您的现有工作流，更通过多维动态画像与高度智能的随访配置，全方位呈现疗效趋势。</p>
+
+        <!-- 模块 01 -->
+        <div class="module-wrapper">
+            <div class="module-header">
+                <span class="module-number">模块 01</span>
+                <span class="module-title">专属/共享分级，一键对接HIS</span>
+            </div>
+            <ul class="feature-list">
+                <li class="feature-item">
+                    <span class="feature-bullet"></span>
+                    <div class="feature-content"><strong>隐私与权限管理：</strong> 针对您自己的患者，可查看完整信息（含姓名、手机号）并支持修改与添加笔记。对于他人共享的患者，系统严格保护隐私，自动隐藏敏感信息，仅供只读查看。</div>
+                </li>
+                <li class="feature-item">
+                    <span class="feature-bullet"></span>
+                    <div class="feature-content"><strong>HIS系统直连：</strong> 无论是您自身还是他人共享的患者，均支持使用扫码枪直接扫描患者病历二维码，极速读取信息并无缝插入到您的HIS系统中。</div>
+                </li>
+            </ul>
+
+            <!-- 图6：移动端多图拼接极宽横屏 -->
+            <img src="6.jpg" alt="患者详情与电子病历" class="content-img multi-mobile">
+        </div>
+
+        <!-- 模块 02 -->
+        <div class="module-wrapper">
+            <div class="module-header">
+                <span class="module-number">模块 02</span>
+                <span class="module-title">1年期健康画像，疗效一目了然</span>
+            </div>
+            <ul class="feature-list">
+                <li class="feature-item">
+                    <span class="feature-bullet"></span>
+                    <div class="feature-content"><strong>动态趋势追踪：</strong> 系统自动根据“头痛”、“头晕眩晕”、“头痛+头晕”三种患者类型，呈现关键指标近1年的变化情况。</div>
+                </li>
+            </ul>
+            
+            <!-- 图7：健康画像 -->
+            <img src="7.jpg" alt="健康画像动态追踪" class="content-img desktop">
+
+            <ul class="feature-list">
+                <li class="feature-item">
+                    <span class="feature-bullet"></span>
+                    <div class="feature-content"><strong>基线直观对比：</strong> 图表中以“加粗灰色虚线”锁定初诊基线，以“蓝色圆点与连线”描绘病情动态。（注：若患者未填写随访量表，则仅展示基线数据）。直观呈现患者病情的变化趋势。</div>
+                </li>
+            </ul>
+            
+            <!-- 图8：基线直观对比（短横屏） -->
+            <img src="8.jpg" alt="基线对比折线图" class="content-img desktop-small">
+        </div>
+
+        <!-- 模块 03 -->
+        <div class="module-wrapper">
+            <div class="module-header">
+                <span class="module-number">模块 03</span>
+                <span class="module-title">智能随访管理，精准个性化</span>
+            </div>
+            <ul class="feature-list">
+                <li class="feature-item">
+                    <span class="feature-bullet"></span>
+                    <div class="feature-content"><strong>标准化的内置频次：</strong> 系统内置标准的随访时间轴，常规量表（如MIDAS、GAD-7、PHQ-9等）默认随访频次为4周（4W）；偏头痛预测量表则设定为3个月（3M）频次。</div>
+                </li>
+            </ul>
+            
+            <!-- 图9：随访计划视图 -->
+            <img src="9.jpg" alt="随访计划时间轴" class="content-img desktop">
+
+            <ul class="feature-list">
+                <li class="feature-item">
+                    <span class="feature-bullet"></span>
+                    <div class="feature-content"><strong>伴随症状自动触发：</strong> 系统会根据患者的特异性情况自动下发专项量表。例如：伴随耳鸣触发THI量表；伴随耳胀及听力下降且按年龄划分触发HHIA-S或HHIE-S量表；确诊特定分型（如PPPD）则触发VVAS量表。</div>
+                </li>
+                <li class="feature-item">
+                    <span class="feature-bullet"></span>
+                    <div class="feature-content"><strong>灵活的防流失机制：</strong> 为降低患者填答负担，部分量表（如HIT-6、VSS、HHIE-S）系统设定为“允许跳过”。</div>
+                </li>
+                <li class="feature-item">
+                    <span class="feature-bullet"></span>
+                    <div class="feature-content"><strong>自定义新增计划：</strong> 若默认内置频次无法满足特定患者的管理需求，医生可随时点击“新增随访”按钮，灵活建立额外的随访计划。</div>
+                </li>
+            </ul>
+
+            <!-- 图10：新增随访弹窗 -->
+            <img src="10.jpg" alt="新增随访自定义计划" class="content-img desktop">
+        </div>
+    </div>
+
+    <!-- Section 4: 进阶赋能，共建生态 -->
+    <div class="card">
+        <div class="card-title">进阶赋能，共建生态</div>
+        <p class="intro-text">系统采用“贡献与权限匹配”的核心机制。您的持续使用不仅能提升个人管理效率，更将解锁高阶的团队协作特权与海量临床数据池，为您的学术交流与临床总结提供强大支撑。</p>
+
+        <!-- 模块 01 -->
+        <div class="module-wrapper">
+            <div class="module-header">
+                <span class="module-number">模块 01</span>
+                <span class="module-title">平台共享机制，贡献驱动查阅</span>
+            </div>
+            <ul class="feature-list">
+                <li class="feature-item">
+                    <span class="feature-bullet"></span>
+                    <div class="feature-content"><strong>自主选择与隐私保护：</strong> 医生可正常使用系统基础功能，若不选择共享，未授权的病例绝对不会展示给他人。</div>
+                </li>
+                <li class="feature-item">
+                    <span class="feature-bullet"></span>
+                    <div class="feature-content"><strong>权限动态匹配：</strong> 平台对去标识化（脱敏）病例的访问权限深度，与医生的贡献度直接挂钩。您向平台提交并授权的共享病例数量越多、质量越高，有权查看到的全平台共享病例就越多。</div>
+                </li>
+            </ul>
+        </div>
+
+        <!-- 模块 02 -->
+        <div class="module-wrapper">
+            <div class="module-header">
+                <span class="module-number">模块 02</span>
+                <span class="module-title">解锁“区域 PI”，开启团队协作</span>
+            </div>
+            <ul class="feature-list">
+                <li class="feature-item">
+                    <span class="feature-bullet"></span>
+                    <div class="feature-content"><strong>如何升级：</strong> 区域 PI 是系统内的高阶协作权限角色。当您累计上传的有效病例数达到 300 例，且其中包含 150 例高质量的 A 级病例时，账号即可自主升级为“区域 PI”身份。</div>
+                </li>
+                <li class="feature-item">
+                    <span class="feature-bullet"></span>
+                    <div class="feature-content"><strong>专属邀请权：</strong> 解锁身份后，您可以通过专属的“区域PI邀请码”邀请其他医生加入平台，构建您的临床协作团队。</div>
+                </li>
+                <li class="feature-item">
+                    <span class="feature-bullet"></span>
+                    <div class="feature-content"><strong>数据池倍增效应：</strong> 作为区域 PI，您不仅有权查看被邀请医生共享的全部脱敏病例；并且，您所邀请团队上传的共享病例，将极大提升您在全平台的数据查阅权限上限。</div>
+                </li>
+            </ul>
+
+            <!-- 图11：区域 PI 邀请码 -->
+            <img src="11.jpg" alt="区域PI邀请码" class="content-img desktop">
+        </div>
+
+        <!-- 模块 03 -->
+        <div class="module-wrapper">
+            <div class="module-header">
+                <span class="module-number">模块 03</span>
+                <span class="module-title">邀请管理与前沿资讯</span>
+            </div>
+            <ul class="feature-list">
+                <li class="feature-item">
+                    <span class="feature-bullet"></span>
+                    <div class="feature-content"><strong>便捷管理：</strong> 您可随时在移动端 [我的二维码-设置] 或电脑端 [区域PI邀请码] 模块中，灵活开启/关闭邀请码，并查看已邀请的医生名单。</div>
+                </li>
+                <li class="feature-item">
+                    <span class="feature-bullet"></span>
+                    <div class="feature-content"><strong>医学专栏：</strong> 系统底部菜单栏特设“医学专栏”，持续更新偏头痛相关的医学知识与临床诊疗经验，为您的日常执业提供前沿资讯补充。</div>
+                </li>
+            </ul>
+
+            <!-- 图12：移动端竖屏医学专栏 -->
+            <img src="12.jpg" alt="医学专栏资讯" class="content-img mobile">
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
